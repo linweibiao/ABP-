@@ -6,7 +6,8 @@ using Volo.Abp.EntityFrameworkCore;
 
 namespace CustomerManagement.EntityFrameworkCore;
 
-// 自定义仓储：继承 EfCoreRepository，把基类依赖的属性注入改成构造注入
+// 自定义仓储：继承 EfCoreRepository，手动把 LazyServiceProvider、ServiceProvider
+// 在构造里塞进去，不然属性注入是空的，一插入实体就空引用（见文档坑 2）
 public class CustomerRepository :
     EfCoreRepository<CustomerDbContext, Customer, Guid>,
     IRepository<Customer, Guid>

@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using CustomerManagement.Domain.Shared;
 using Volo.Abp.Application.Dtos;
 
 namespace CustomerManagement.Dtos;
@@ -15,16 +14,16 @@ public class CustomerDto
     public DateTime CreationTime { get; set; }
 }
 
-// 入参（新增/修改共用）：长度上限引用 Domain.Shared 里的常量
+// 入参（新增/修改共用），长度上限先写死
 public class CreateUpdateCustomerDto
 {
-    [MaxLength(CustomerConsts.MaxNameLength)]
+    [MaxLength(50)]
     public string Name { get; set; } = string.Empty;
 
-    [MaxLength(CustomerConsts.MaxIdNumberLength)]
+    [MaxLength(18)]
     public string IdNumber { get; set; } = string.Empty;
 
-    [MaxLength(CustomerConsts.MaxPhoneLength)]
+    [MaxLength(20)]
     public string Phone { get; set; } = string.Empty;
 
     public string Remark { get; set; } = string.Empty;

@@ -13,16 +13,16 @@ namespace CustomerManagement.HttpApi;
 [Route("api/app/customer-file")]
 public class ImportController : ControllerBase
 {
-    // ABP 的 DI 容器会把所有 IImportParser 实现注入进来（IEnumerable 注入）
-    private readonly IEnumerable<IImportParser> _parsers;
-    private readonly CustomerAppService _appService;
+    // ABP 的 DI 容器会把所有 IImportParser 实现都注入进来（IEnumerable 注入）
+    private readonly IEnumerable<IImportParser> parsers;
+    private readonly CustomerAppService appService;
 
     public ImportController(
         IEnumerable<IImportParser> parsers,
         CustomerAppService appService)
     {
-        _parsers = parsers;
-        _appService = appService;
+        this.parsers = parsers;
+        this.appService = appService;
     }
 
     [HttpPost("import")]
@@ -30,7 +30,7 @@ public class ImportController : ControllerBase
     public async Task<ImportResultDto> Import(IFormFile file)
     {
         var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-        var parser = _parsers.FirstOrDefault(p => p.Extensions.Contains(ext));
+        var parser = parsers.FirstOrDefault(p => p.Extensions.Contains(ext));
 
         if (parser == null)
         {
@@ -82,7 +82,7 @@ public class ImportController : ControllerBase
 
         if (items.Count > 0)
         {
-            var importResult = await _appService.ImportAsync(items);
+            var importResult = await appService.ImportAsync(items);
             result.SuccessCount += importResult.SuccessCount;
             result.Failures.AddRange(importResult.Failures);
         }

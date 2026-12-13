@@ -1,20 +1,12 @@
-using Volo.Abp.DependencyInjection;
-
 namespace CustomerManagement.Domain;
 
-// 校验接口：业务规则独立成一个服务，方便替换和测试
-public interface IIdCardValidator
-{
-    bool IsValid(string idNumber);
-}
-
-// mod 11-2 校验算法（GB 11643-1999）：18 位身份证的加权求和取模
-public class IdCardValidator : IIdCardValidator, ITransientDependency
+// 身份证校验（mod 11-2，GB 11643-1999），写成静态工具类，哪里要用直接调
+public static class IdCardUtil
 {
     private static readonly int[] Weights = { 7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2 };
     private static readonly char[] CheckCodes = { '1', '0', 'X', '9', '8', '7', '6', '5', '4', '3', '2' };
 
-    public bool IsValid(string idNumber)
+    public static bool IsValid(string idNumber)
     {
         if (string.IsNullOrWhiteSpace(idNumber) || idNumber.Length != 18)
         {
